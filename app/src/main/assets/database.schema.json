@@ -1,0 +1,53 @@
+{
+  "version": "7.7.1-rtdb-only",
+  "database": "Firebase Realtime Database only",
+  "schemaVersion": 14,
+  "description": "Ghost Caffee 7.7.1 uses Firebase Authentication and Realtime Database only. No Firebase Storage, Cloud Functions, Firestore, or Cloud Run. Small media is stored as compressed Base64 data URLs directly in RTDB.",
+  "paths": {
+    "config/app": "Public app settings: appName, registration flags, schemaVersion.",
+    "config/ownerUid": "Owner UID bootstrap value; protect after initialization.",
+    "usernames/{username}": "Unique lowercase username to Firebase Auth UID mapping.",
+    "users/{uid}": "Private account state, role, status, coin balance, device association, preferences, owned cosmetics.",
+    "profiles/{uid}": "Public profile metadata and compressed avatar/cover data URLs (target <= 250 KB each; hard rule ceiling 2.8M chars).",
+    "presence/{uid}": "Online state and last-seen timestamp.",
+    "devices/{deviceId}/users/{uid}": "Device/account association metadata.",
+    "userChats/{uid}/{chatId}": "Per-user chat list index.",
+    "chats/{chatId}": "Private/group chat metadata, participants, roles, membership and moderation state.",
+    "messages/{chatId}/{messageId}": "Text and attachment metadata. Small attachments may use fileData.dataUrl only; hard ceiling 2 MiB raw size and 2.8M encoded chars.",
+    "typing/{chatId}/{uid}": "Short-lived typing indicator.",
+    "stories/{storyId}": "Story metadata and 24-hour expiry.",
+    "storyContents/{storyId}": "Text or small image data URL; no video story support in this constrained mode.",
+    "storyViews/{storyId}/{uid}": "Story view index.",
+    "storyViewedByUser/{uid}/{storyId}": "Viewer-side story read index.",
+    "storyReactions/{storyId}/{uid}": "Story reactions.",
+    "notifications/{uid}/{notificationId}": "Private notifications.",
+    "followers/{uid}/{followerUid}": "Followers index.",
+    "following/{uid}/{targetUid}": "Following index.",
+    "posts/{postId}": "Post text, author metadata, likes and timestamps.",
+    "posts/{postId}/images/{index}": "Up to five compressed JPEG data URLs, max 1.35M chars each.",
+    "postComments/{postId}/{commentId}": "Comments and one-level replies.",
+    "reports/{reportId}": "User reports and moderation status.",
+    "walletTransactions/{uid}/{txnId}": "Purchase ledger records written by the same signed-in user in this temporary client-trusted configuration; owner/admin adjustment rows remain separate.",
+    "cosmeticCatalog/{itemId}": "Admin-managed cosmetic catalogue and prices.",
+    "users/{uid}/cosmetics/{itemId}": "Owned cosmetics; direct self-write is enabled temporarily as requested for client-side instant purchases.",
+    "cosmeticRequests/{uid}/{requestId}": "Legacy admin purchase requests only; not a secure instant purchase engine.",
+    "admin/auditLog/{logId}": "Administrative audit events.",
+    "admin/settings": "Staff-only settings.",
+    "chatRequests/{toUid}/{fromUid}": "Private message request state.",
+    "invites/{code}": "Group invitation codes.",
+    "posts/{postId}/imageUrls/{index}": "Up to five compressed JPEG data URLs, max 1.35M chars each; this is the current client field."
+  },
+  "mediaPolicy": {
+    "avatarCover": "JPEG data URL, preferably <=250 KB each.",
+    "postImages": "JPEG data URL, <=1 MB each recommended; maximum 1.35M characters by rules.",
+    "chatAttachments": "Data URL only, <=2 MiB raw file size and <=2.8M encoded characters; videos and audio must be short and compressed.",
+    "video": "Not recommended in RTDB. Disable large video uploads; only tiny compressed clips could fit and are not guaranteed practical.",
+    "audio": "Short compressed audio only, under 2 MiB. For longer voice notes, RTDB-only is unsuitable.",
+    "warning": "RTDB stores the full Base64 string in the database and downloads it with the record. This increases bandwidth, database size, latency and backup cost."
+  },
+  "securityLimitations": [
+    "The user explicitly requested temporary client-side wallet writes without purchase security. Ordinary users can alter their own coin balance and inventory; this is intentionally insecure and must not be used for real-value currency.",
+    "Realtime Database has no server-side code. Purchase debit, inventory activation and ledger writes are performed by the client and are not a trusted payment system.",
+    "Base64 media increases database size and bandwidth. Keep images compressed, attachments <=2 MiB, and avoid large video or long audio."
+  ]
+}

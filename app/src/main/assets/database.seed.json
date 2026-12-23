@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 14,
+  "config": {
+    "app": {
+      "appName": "Ghost Caffee",
+      "maxAccountsPerDevice": 3,
+      "allowRegistration": true,
+      "schemaVersion": 14
+    }
+  },
+  "cosmeticCatalog": {
+    "frame_amber": {
+      "name": "إطار العنبر",
+      "type": "frame",
+      "price": 120,
+      "icon": "✧",
+      "description": "حلقة دافئة حول صورتك الشخصية.",
+      "active": true
+    },
+    "frame_moon": {
+      "name": "إطار ضوء القمر",
+      "type": "frame",
+      "price": 180,
+      "icon": "☾",
+      "description": "إطار فضي هادئ بلمسة ليلية.",
+      "active": true
+    },
+    "cover_cocoa": {
+      "name": "غلاف الكاكاو",
+      "type": "cover",
+      "price": 150,
+      "icon": "☕",
+      "description": "خلفية بنية أنيقة لواجهة ملفك.",
+      "active": true
+    },
+    "cover_aurora": {
+      "name": "غلاف الشفق",
+      "type": "cover",
+      "price": 220,
+      "icon": "✦",
+      "description": "تدرج لوني ناعم ومميز.",
+      "active": true
+    }
+  }
+}
